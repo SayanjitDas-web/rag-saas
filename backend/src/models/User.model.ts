@@ -4,7 +4,8 @@ import mongoose , {Schema} from "mongoose"
 const userSchema = new Schema({
     username:{
         type: String,
-        required: true
+        required: true,
+        unique: true
     },
     email:{
         type: String,
@@ -18,6 +19,16 @@ const userSchema = new Schema({
     refreshToken:{
         type: String
     },
+    uploadCredit:{
+        type: Number,
+        default: 0,
+        required: true
+    },
+    apikey:{
+        type: String,
+        required: true,
+        unique: true
+    }
 },{timestamps: true})
 
 userSchema.pre("save", async function(){

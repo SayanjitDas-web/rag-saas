@@ -1,0 +1,17 @@
+import multer from "multer";
+
+export const pdfUploader = multer({
+  storage: multer.memoryStorage(),
+
+  limits: {
+    fileSize: 2 * 1024 * 1024,
+  },
+
+  fileFilter(req, file, cb) {
+    if (file.mimetype !== "application/pdf") {
+      cb(new Error("Only PDF files are allowed"));
+    } else {
+      cb(null, true);
+    }
+  },
+});
